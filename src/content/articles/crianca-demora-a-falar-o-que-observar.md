@@ -2,8 +2,8 @@
 title: "A criança demora a falar? O que observar e quando buscar orientação"
 seoTitle: "Criança demora a falar: quando buscar avaliação?"
 description: "Saiba o que observar quando a criança demora a falar, como conversar com profissionais e por que marcos do desenvolvimento não servem para autodiagnóstico."
-category: "Infância e família"
-categorySlug: "infancia-e-familia"
+category: "Desenvolvimento infantil e família"
+categorySlug: "desenvolvimento-infantil-e-familia"
 pubDate: 2026-11-30
 author: "Natassia Pina"
 readTime: 8
