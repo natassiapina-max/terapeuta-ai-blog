@@ -8,9 +8,8 @@ description: Veja como construir uma carreira sustentável na área da saúde co
 category: Carreira e Negócios
 categorySlug: carreira-e-negocios
 pubDate: 2026-10-07
-updatedDate: 2026-11-27
+updatedDate: 2026-12-04
 author: "Juliano Lima"
-reviewer: "Juliano Lima"
 directAnswer: "Uma carreira sustentável na área da saúde combina desenvolvimento técnico, agenda realista, organização financeira, posicionamento profissional e uso responsável de tecnologia. O objetivo é crescer sem depender de sobrecarga constante, mantendo qualidade do cuidado, previsibilidade e condições reais de continuidade."
 readTime: 10
 featured: false
@@ -26,8 +25,8 @@ sources:
     url: https://www.gov.br/saude/pt-br/composicao/sgtes/competencias/competencias
   - label: Ministério da Saúde — Política Nacional de Educação Permanente em Saúde
     url: https://bvsms.saude.gov.br/bvs/publicacoes/politica_nacional_educacao_permanente_saude.pdf
-  - label: Sebrae — Ferramentas para você criar seu plano de negócio (atualizado em 01/08/2026)
-    url: https://meuatendimento.sebrae.com.br/sites/PortalSebrae/ufs/df/sebraeaz/ferramentas-para-voce-criar-seu-plano-de-negocio%2C31f40d58df4f5410VgnVCM2000003c74010aRCRD
+  - label: Sebrae — PNBox, plataforma digital para criar planos de negócio
+    url: https://sebrae.com.br/subsites/pnbox
 faqs:
   - question: "O que é uma carreira sustentável na saúde?"
     answer: "É uma trajetória que equilibra qualidade técnica, rotina possível, organização financeira, posicionamento profissional e saúde do próprio profissional."
@@ -184,7 +183,7 @@ Imagine um profissional que aumenta a quantidade de atendimentos, mas não sabe 
 
 Nesse cenário, mais pacientes não necessariamente significam uma carreira mais saudável ou um negócio mais sustentável.
 
-Para quem empreende, o planejamento financeiro e de negócio ajuda a transformar objetivos abstratos em decisões mais concretas. O Sebrae destaca o plano de negócio como uma ferramenta para organizar objetivos, mercado, operação e caminhos de desenvolvimento do empreendimento.
+Para quem empreende, o planejamento financeiro e de negócio ajuda a transformar objetivos abstratos em decisões mais concretas. O [PNBox do Sebrae](https://sebrae.com.br/subsites/pnbox) reúne ferramentas para estruturar mercado, operação, finanças e outras partes de um plano de negócio.
 
 Mesmo quem ainda não pretende abrir uma empresa pode aplicar a lógica de planejamento à própria carreira.
 
