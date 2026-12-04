@@ -44,7 +44,7 @@ Este artigo é educativo e não constitui parecer jurídico. A hipótese legal a
 
 ## Consentimento não é uma autorização universal
 
-A LGPD prevê diferentes hipóteses legais para tratar dados pessoais. Além do consentimento, podem existir situações relacionadas ao cumprimento de obrigação legal, à execução de contrato, ao exercício regular de direitos e à tutela da saúde, entre outras previstas na lei. Para dados sensíveis, como informações de saúde, aplicam-se as hipóteses específicas do artigo 11. citeturn395624423search0turn496299678search0
+A LGPD prevê diferentes hipóteses legais para tratar dados pessoais. Além do consentimento, podem existir situações relacionadas ao cumprimento de obrigação legal, à execução de contrato, ao exercício regular de direitos e à tutela da saúde, entre outras previstas na lei. Para dados sensíveis, como informações de saúde, aplicam-se as hipóteses específicas do artigo 11.
 
 Por isso, a clínica deve analisar cada operação separadamente. O uso dos dados para agendar uma consulta pode ter uma finalidade e uma justificativa diferentes do uso para enviar uma campanha promocional, compartilhar um depoimento ou publicar uma imagem.
 
