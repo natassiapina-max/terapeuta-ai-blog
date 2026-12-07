@@ -36,5 +36,16 @@ export const authorProfiles: Record<string, AuthorProfile> = {
     sameAs: [],
     links: [],
     knowsAbout: ['Musicoterapia', 'Neuropsicopedagogia', 'Rotina terapêutica', 'Comunicação com famílias', 'Equipes multidisciplinares']
+  },
+  'Suely Rodrigues': {
+    name: 'Suely Rodrigues',
+    role: 'Fonoaudióloga clínica há mais de 30 anos e colunista do Blog TerapeutaAI.',
+    credentials: 'Especializada em Transtorno do Espectro Autista (TEA) e no Método Padovan. CRFa 3-10825.',
+    bio: 'Escreve sobre Fonoaudiologia, comunicação e desenvolvimento infantil.',
+    image: '/images/foto-suely-rodrigues.webp',
+    url: 'https://blog.terapeutaai.com.br/autores/suely-rodrigues/',
+    sameAs: [],
+    links: [],
+    knowsAbout: ['Fonoaudiologia', 'Apraxia de fala na infância', 'Transtorno do Espectro Autista', 'Método Padovan', 'Comunicação', 'Desenvolvimento infantil']
   }
 };
