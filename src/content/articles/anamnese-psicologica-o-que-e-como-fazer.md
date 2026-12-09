@@ -1,7 +1,7 @@
 ---
 title: "Anamnese psicológica: o que é, como fazer e modelo para adaptar"
-seoTitle: "Anamnese psicológica: como fazer e organizar a ficha"
-description: "Entenda para que serve a anamnese psicológica, como conduzir a entrevista inicial e organizar registros com cuidado, sigilo e atenção ao contexto de cada pessoa."
+seoTitle: "Anamnese psicológica: roteiro e perguntas essenciais"
+description: "Saiba como conduzir a anamnese psicológica, organizar perguntas e adaptar um roteiro à pessoa atendida, com atenção ao sigilo e aos limites da avaliação."
 category: "Saúde mental"
 categorySlug: "saude-mental"
 pubDate: 2026-11-22
