@@ -1,7 +1,7 @@
 ---
 title: "NR-1 em clínicas: como identificar riscos psicossociais no trabalho"
-seoTitle: "NR-1 em clínicas: riscos psicossociais na prática"
-description: "Veja como clínicas podem incluir fatores psicossociais no gerenciamento de riscos ocupacionais da NR-1, com participação da equipe, registro e plano de ação."
+seoTitle: "Riscos psicossociais na clínica: guia prático da NR-1"
+description: "Entenda como identificar fatores psicossociais do trabalho em clínicas, registrar os riscos no GRO/PGR e planejar medidas preventivas conforme a NR-1."
 category: "Gestão Clínica"
 categorySlug: "gestao-clinica"
 pubDate: 2026-11-05
