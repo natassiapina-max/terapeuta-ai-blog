@@ -9,6 +9,8 @@ author: "Juliano Lima"
 readTime: 6
 featured: false
 draft: false
+image: "/images/gestao-clinica-rotina-servico-saude-terapeuta-ai.webp"
+imageAlt: "Profissionais organizam a rotina de um serviço de saúde."
 directAnswer: "Para lidar com gargalos e sobrecarga na clínica, mapeie um fluxo específico, ouça as pessoas que executam o trabalho, identifique etapas com interrupções ou retrabalho e teste mudanças com responsáveis e acompanhamento. Isso não substitui a avaliação formal dos riscos ocupacionais."
 tags:
   - sobrecarga em clínicas
