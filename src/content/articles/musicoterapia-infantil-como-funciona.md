@@ -61,6 +61,8 @@ A participação varia conforme a criança, o planejamento e o contexto do atend
 
 A família pode perguntar como os objetivos foram definidos, como será acompanhado o processo e de que forma receberá devolutivas. Não é necessário transformar a música em casa em “lição” ou repetir atividades da sessão. Se houver sugestões para a rotina, vale combinar com a profissional como e por que elas foram propostas.
 
+Para pensar em experiências musicais no cotidiano sem confundi-las com terapia, veja também nosso artigo sobre [música em casa com crianças autistas e como respeitar as preferências da criança](/artigos/musica-em-casa-criancas-autistas-preferencias/).
+
 ## O que perguntar antes de iniciar?
 
 Uma conversa inicial pode ajudar a família a entender se a proposta está clara. Algumas perguntas úteis são:
