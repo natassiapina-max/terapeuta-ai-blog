@@ -9,6 +9,8 @@ author: "Juliano Lima"
 readTime: 7
 featured: false
 draft: false
+image: "/images/reduzir-faltas-consultas-recepcao-terapeuta-ai.webp"
+imageAlt: "Recepcionista organizando a agenda de uma clínica para oferecer horários disponíveis às pessoas em lista de espera"
 directAnswer: "Uma lista de espera clínica funciona melhor quando registra disponibilidade atual, preferências de contato e critérios claros para oferecer vagas. A equipe precisa confirmar cada encaixe, proteger os dados e seguir os protocolos do serviço quando a prioridade depender de avaliação assistencial."
 sources:
   - label: "Lei Geral de Proteção de Dados — Lei nº 13.709/2018"
