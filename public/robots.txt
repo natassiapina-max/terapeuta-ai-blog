@@ -1,29 +1,23 @@
+# Public editorial pages: search and user-requested retrieval are welcome.
+# Training-only crawlers follow the existing Cloudflare training policy.
 User-agent: *
 Allow: /
 Disallow: /preview/
 
 User-agent: Googlebot
-Allow: /
-Disallow: /preview/
-
+User-agent: Bingbot
 User-agent: OAI-SearchBot
-Allow: /
-Disallow: /preview/
-
-User-agent: GPTBot
-Allow: /
-Disallow: /preview/
-
 User-agent: ChatGPT-User
-Allow: /
-Disallow: /preview/
-
 User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 Allow: /
 Disallow: /preview/
 
+# Keep the origin directives consistent with Cloudflare's managed robots.txt.
+User-agent: GPTBot
 User-agent: ClaudeBot
-Allow: /
-Disallow: /preview/
+Disallow: /
 
 Sitemap: https://blog.terapeutaai.com.br/sitemap-index.xml
