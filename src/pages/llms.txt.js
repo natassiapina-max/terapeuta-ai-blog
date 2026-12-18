@@ -45,7 +45,8 @@ export async function GET({ site }) {
     }
     lines.push('');
   }
-  return new Response(lines.join('\n') + '\n', {
+  // UTF-8 signature also protects readers that do not receive the charset header.
+  return new Response('\uFEFF' + lines.join('\n') + '\n', {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' }
   });
 }
