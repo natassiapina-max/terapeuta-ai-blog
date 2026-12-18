@@ -7,3 +7,6 @@
 /admin/*
   X-Robots-Tag: noindex, nofollow, noarchive
   Cache-Control: no-store
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
