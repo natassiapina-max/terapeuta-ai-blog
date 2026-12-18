@@ -46,8 +46,17 @@ const extractFaqItems = (body: string) => {
     .filter((item) => item.question && item.answer)
     .slice(0, 8);
 };
-// Structured answers come from the questions actually visible in the article.
-const faqItems = extractFaqItems(article.body ?? '');
+// Preserve editorial FAQ sections already in the Markdown body. Render the
+// reviewed frontmatter FAQ only when there is no such section in the body.
+const hasBodyFaq = headings.some((heading) =>
+  heading.depth === 2 && /^(Perguntas frequentes|FAQ)\b/i.test(heading.text.trim())
+);
+const fallbackFaqItems = hasBodyFaq ? [] : (data.faqs ?? [])
+  .map((item) => ({ question: item.question.trim(), answer: item.answer.trim() }))
+  .filter((item) => item.question && item.answer)
+  .slice(0, 8);
+// Schema answers must correspond to visible HTML, never hidden metadata.
+const faqItems = hasBodyFaq ? extractFaqItems(article.body ?? '') : fallbackFaqItems;
 const authorProfile = authorProfiles[data.author] ?? null;
 ---
 
@@ -86,19 +95,31 @@ const authorProfile = authorProfiles[data.author] ?? null;
     </nav>
 
     <div class="container-article article-layout">
-      {headings.length > 1 && (
+      {(headings.length > 1 || fallbackFaqItems.length > 0) && (
         <aside class="article-toc" aria-label="Neste artigo">
           <strong>Neste artigo</strong>
           <ul>
             {headings.filter((heading) => heading.depth === 2).map((heading) => (
               <li><a href={`#${heading.slug}`}>{heading.text}</a></li>
             ))}
+            {fallbackFaqItems.length > 0 && <li><a href="#perguntas-frequentes">Perguntas frequentes</a></li>}
           </ul>
         </aside>
       )}
 
       <div class="prose">
         <Content />
+        {fallbackFaqItems.length > 0 && (
+          <section class="article-faq" aria-labelledby="perguntas-frequentes" data-faq-fallback>
+            <h2 id="perguntas-frequentes">Perguntas frequentes</h2>
+            {fallbackFaqItems.map((faq) => (
+              <div class="article-faq-item">
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </div>
+            ))}
+          </section>
+        )}
       </div>
     </div>
 
@@ -310,6 +331,10 @@ const authorProfile = authorProfiles[data.author] ?? null;
 }
 .prose p, .prose li { color:var(--text-soft); }
 .prose li { margin:8px 0; }
+.article-faq { margin-top:52px; border-top:1px solid var(--border); padding-top:8px; }
+.article-faq-item { margin:18px 0; padding:18px 20px; border:1px solid var(--border); border-radius:16px; background:var(--surface-soft); }
+.article-faq-item h3 { font-size:1.08rem; line-height:1.4; margin:0 0 8px; color:var(--deep); }
+.article-faq-item p { margin:0; }
 .prose table { display:block; width:100%; max-width:100%; overflow-x:auto; border-collapse:collapse; -webkit-overflow-scrolling:touch; }
 .prose th, .prose td { min-width:140px; padding:10px 12px; border:1px solid var(--border); text-align:left; vertical-align:top; }
 .prose blockquote {
