@@ -1,0 +1,40 @@
+name: Notify IndexNow
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/content/articles/**'
+      - 'public/32842cb8e2730eeae38e754edc53a0f2.txt'
+      - '.github/workflows/indexnow.yml'
+      - 'scripts/indexnow.mjs'
+  workflow_dispatch:
+    inputs:
+      article_url:
+        description: 'Public canonical article URL to submit or retry'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  checks: read
+
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test IndexNow URL selection
+        run: node scripts/indexnow.mjs --self-test
+      - name: Send changed published articles after production deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE_SHA: ${{ github.event.before }}
+          MANUAL_URL: ${{ inputs.article_url }}
+        run: node scripts/indexnow.mjs
