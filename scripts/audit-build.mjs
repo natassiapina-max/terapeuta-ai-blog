@@ -88,12 +88,34 @@ for (const file of htmlFiles) {
     const article = allSchemas.find((schema) => ['BlogPosting', 'Article'].includes(schema['@type']));
     if (!article?.author?.name || !article?.datePublished || !article?.image?.length) fail(pathname, 'schema de artigo incompleto');
     if (!allSchemas.some((schema) => schema['@type'] === 'BreadcrumbList')) fail(pathname, 'breadcrumb estruturado ausente');
+    if (html.includes('data-faq-fallback')) {
+      const faqSchema = allSchemas.find((schema) => schema['@type'] === 'FAQPage');
+      const visibleQuestions = tags(html, 'div').filter((tag) => (attr(tag, 'class') ?? '').split(/\s+/).includes('article-faq-item')).length;
+      if (!visibleQuestions || visibleQuestions !== faqSchema?.mainEntity?.length) fail(pathname, 'FAQ visível e JSON-LD divergentes');
+    }
   }
 }
 for (const value of sitemapUrls) {
   const url = new URL(value);
   if (url.origin !== origin || !existsSync(localPath(url.pathname) ?? '')) fail('sitemap', `URL inválida: ${value}`);
   if (/\/(preview|admin|404)(\/|$)/.test(url.pathname)) fail('sitemap', `URL privada ou de erro: ${value}`);
+}
+// The LLM directory is generated on each build and must contain every
+// canonical article exactly once, without draft, preview or tracking URLs.
+const llmsPath = join(root, 'llms.txt');
+if (!existsSync(llmsPath)) fail('llms.txt', 'arquivo ausente');
+else {
+  const directory = readFileSync(llmsPath, 'utf8');
+  const links = [...directory.matchAll(/\]\((https:\/\/[^)\s]+)\)/g)].map((match) => match[1]);
+  const articleLinks = links.filter((url) => url.startsWith(origin + '/artigos/') && url !== origin + '/artigos/');
+  const expected = sitemapUrls.filter((url) => url.startsWith(origin + '/artigos/') && url !== origin + '/artigos/');
+  if (new Set(articleLinks).size !== articleLinks.length) fail('llms.txt', 'URL de artigo duplicada');
+  for (const url of expected) if (!articleLinks.includes(url)) fail('llms.txt', 'artigo ausente: ' + url);
+  for (const url of articleLinks) if (!expected.includes(url)) fail('llms.txt', 'URL não canônica ou não indexável: ' + url);
+  for (const href of links) {
+    const url = new URL(href);
+    if (url.origin === origin && !existsSync(localPath(url.pathname) ?? '')) fail('llms.txt', 'link interno ausente: ' + href);
+  }
 }
 if (failures.length) {
   console.error(failures.join('\n'));
