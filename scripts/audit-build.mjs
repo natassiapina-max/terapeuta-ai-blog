@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { topicGroups, categoryGuides } from '../src/data/articleTopics.mjs';
 
 const root = resolve('dist');
 const origin = 'https://blog.terapeutaai.com.br';
@@ -46,6 +47,17 @@ for (const file of htmlFiles) {
 
   for (const tag of tags(html, 'img')) {
     if (attr(tag, 'alt') === undefined) fail(pathname, 'imagem sem atributo alt');
+    for (const option of (attr(tag, 'srcset') ?? '').split(',').map(part => part.trim()).filter(Boolean)) {
+      const url = new URL(option.split(/\s+/)[0], page);
+      if (url.origin !== origin) continue;
+      const path = localPath(url.pathname);
+      if (!path || !existsSync(path)) { fail(pathname, 'imagem responsiva ausente: ' + url.pathname); continue; }
+      if (path.endsWith('.webp') && !checkedImages.has(path)) {
+        checkedImages.add(path);
+        const bytes = readFileSync(path);
+        if (bytes.toString('ascii',0,4) !== 'RIFF' || bytes.toString('ascii',8,12) !== 'WEBP' || bytes.readUInt32LE(4)+8 !== bytes.length) fail(pathname, 'WebP responsivo inválido: ' + url.pathname);
+      }
+    }
   }
   for (const tag of [...tags(html, 'img'), ...tags(html, 'script'), ...tags(html, 'link')]) {
     const value = attr(tag, 'src') ?? (attr(tag, 'rel') === 'stylesheet' ? attr(tag, 'href') : undefined);
@@ -85,6 +97,11 @@ for (const file of htmlFiles) {
     }
   }
   if (indexable && pathname.startsWith('/artigos/') && pathname !== '/artigos/') {
+    const relatedLinks = tags(html, 'a').filter(tag => (attr(tag, 'class') ?? '').split(/\s+/).includes('related-card')).map(tag => new URL(attr(tag, 'href'), page).href);
+    if (relatedLinks.length > 3 || new Set(relatedLinks).size !== relatedLinks.length || relatedLinks.includes(page.href)) fail(pathname, 'links relacionados duplicados, autorreferentes ou acima do limite');
+    const articleId = pathname.split('/')[2];
+    const curations = topicGroups.filter(group => group.includes(articleId)).flat().filter(id => id !== articleId);
+    if (curations.length && !relatedLinks.some(href => curations.some(id => href === origin + '/artigos/' + id + '/'))) fail(pathname, 'nenhum artigo relacionado da curadoria temática');
     const article = allSchemas.find((schema) => ['BlogPosting', 'Article'].includes(schema['@type']));
     if (!article?.author?.name || !article?.datePublished || !article?.image?.length) fail(pathname, 'schema de artigo incompleto');
     if (!allSchemas.some((schema) => schema['@type'] === 'BreadcrumbList')) fail(pathname, 'breadcrumb estruturado ausente');
@@ -99,6 +116,13 @@ for (const value of sitemapUrls) {
   const url = new URL(value);
   if (url.origin !== origin || !existsSync(localPath(url.pathname) ?? '')) fail('sitemap', `URL inválida: ${value}`);
   if (/\/(preview|admin|404)(\/|$)/.test(url.pathname)) fail('sitemap', `URL privada ou de erro: ${value}`);
+}
+// All curated links must reference public articles; new articles can use the relevance fallback.
+const curatedIds = new Set([...topicGroups.flat(), ...Object.values(categoryGuides).flat()]);
+for (const id of curatedIds) if (!sitemapUrls.includes(origin + '/artigos/' + id + '/')) fail('topicGroups', 'artigo curado ausente ou não publicado: ' + id);
+for (const [category, ids] of Object.entries(categoryGuides)) {
+  const categoryHtml = readFileSync(join(root,category,'index.html'),'utf8');
+  for(const id of ids) if(!categoryHtml.includes('/artigos/' + id + '/')) fail(category, 'guia temático ausente: ' + id);
 }
 // The LLM directory is generated on each build and must contain every
 // canonical article exactly once, without draft, preview or tracking URLs.

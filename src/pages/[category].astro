@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import { imageDimensions } from '../utils/imageDimensions';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { categories } from '../data/categories';
+import { categoryGuides } from '../data/articleTopics.mjs';
 
 export async function getStaticPaths() {
   return categories.map((category) => ({
@@ -16,6 +17,7 @@ const articles = (await getCollection('articles')).filter((article) =>
   article.data?.draft !== true &&
   (article.data?.categorySlug === category.slug || article.data?.category === category.name)
 ).sort((a, b) => (b.data.pubDate?.getTime?.() ?? 0) - (a.data.pubDate?.getTime?.() ?? 0));
+const guides = (categoryGuides[category.slug] ?? []).map(id => articles.find(article => article.id === id)).filter(Boolean);
 ---
 
 <BaseLayout
@@ -41,6 +43,7 @@ const articles = (await getCollection('articles')).filter((article) =>
   })} />
 
   <section class="container category-content">
+    {guides.length > 0 && <nav class="category-start" aria-label="Leituras para começar"><h2>Comece por estas leituras</h2><ul>{guides.map(article => <li><a href={`/artigos/${article.id}/`}>{article.data.title}</a></li>)}</ul></nav>}
     <div class="category-heading">
       <div>
         <p class="eyebrow">Conteúdos</p>
@@ -59,7 +62,7 @@ const articles = (await getCollection('articles')).filter((article) =>
               <h3>{article.data.title}</h3>
               <p>{article.data.description}</p>
             </div>
-            <a href={`/artigos/${article.id}/`}>Ler artigo →</a>
+            <a href={`/artigos/${article.id}/`} aria-label={`Ler artigo: ${article.data.title}`}>Ler artigo →</a>
           </article>
         ))}
       </div>
@@ -81,6 +84,7 @@ const articles = (await getCollection('articles')).filter((article) =>
 .category-hero p:not(.eyebrow) { max-width:720px; color:var(--text-soft); font-size:1.1rem; }
 .back-link { display:inline-block; margin-bottom:36px; color:var(--text-soft); text-decoration:none; font-size:.85rem; }
 .category-content { padding:70px 0 30px; }
+.category-start{margin:0 0 40px;padding:24px 28px;background:var(--surface-soft);border:1px solid var(--border);border-radius:20px}.category-start h2{font-size:1.4rem;letter-spacing:-.03em}.category-start ul{margin:14px 0 0;padding-left:20px;display:grid;gap:8px}.category-start a{color:var(--violet);font-weight:600;text-underline-offset:3px}
 .category-heading { display:flex; justify-content:space-between; align-items:end; gap:24px; margin-bottom:28px; }
 .category-heading h2 { margin:0; }
 .category-heading > span { color:var(--text-soft); font-size:.85rem; }
