@@ -12,6 +12,7 @@ export const topicGroups = [
   ],
   [
     "musicoterapia-infantil-como-funciona",
+    "musicoterapia-atencao-compartilhada-autismo",
     "musica-em-casa-criancas-autistas-preferencias",
     "sensibilidade-sons-criancas-como-ajudar",
     "musicoterapia-2027-profissionais-wfmt"
