@@ -1,15 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 const url = 'https://blog.terapeutaai.com.br/observatorio/';
-const title = 'Observatório TerapeutaAI | Simulador de faltas em clínicas';
-const description = 'Calcule a taxa de faltas sem aviso, a recuperação de horários e o aproveitamento da agenda clínica com dados agregados. Método, fórmulas e exemplo gratuito.';
+const title = 'Observatório TerapeutaAI | Calculadoras de faltas e glosas';
+const description = 'Calcule faltas, aproveitamento da agenda e glosas em clínicas com ferramentas gratuitas, fórmulas e exemplos.';
 ---
 <BaseLayout title={title} description={description}>
   <section class="container observatorio">
     <p class="eyebrow">Gestão clínica · Ferramenta gratuita</p>
     <h1>Observatório TerapeutaAI</h1>
     <p class="intro">Indicadores de gestão para conhecer a operação de clínicas e consultórios. Nosso primeiro recurso ajuda a distinguir faltas sem aviso de horários efetivamente recuperados.</p>
-    <p class="note">Curadoria: Blog TerapeutaAI · Versão 1.0 — <time datetime="2026-12-26">26 de dezembro de 2026</time>. <a href="/politica-editorial/">Política editorial</a>.</p>
+    <p class="note">Curadoria: Blog TerapeutaAI · Versão 1.1 — <time datetime="2026-12-26">26 de dezembro de 2026</time>. <a href="/politica-editorial/">Política editorial</a>.</p>
     <section class="tool" aria-labelledby="simulador">
       <h2 id="simulador">Simulador de faltas e aproveitamento da agenda</h2>
       <p>Escolha um período fechado (por exemplo, um mês). Conte apenas os agendamentos originais realizados e as faltas sem aviso. Não inclua cancelamentos avisados, remarcações ou cancelamentos pela clínica. Os horários recuperados são um subconjunto das faltas: não os conte novamente como atendimentos originais.</p>
@@ -40,9 +40,24 @@ const description = 'Calcule a taxa de faltas sem aviso, a recuperação de hor�
       <h3>Como comparar períodos?</h3>
       <p>Mantenha o mesmo critério de classificação, compare períodos semelhantes e informe as contagens absolutas junto aos percentuais. Em amostras pequenas, uma falta pode alterar muito a taxa. Leia também o <a href="/artigos/como-reduzir-faltas-em-consultas/">guia para reduzir faltas em consultas</a>, com referências para o tema.</p>
     </section>
+    <section class="tool" aria-labelledby="glosas">
+      <h2 id="glosas">Calculadora de glosas em clínicas</h2>
+      <p>Informe valores agregados da mesma competência e do mesmo conjunto de guias. Não inclua dados de pacientes. O cálculo ocorre no navegador, sem envio dos valores pelo formulário.</p>
+      <form id="glosa-form" autocomplete="off" data-clarity-mask="true">
+        <div class="fields">
+          <label for="faturado">Valor apresentado (R$)<input id="faturado" type="number" min="0" max="100000000" step="0.01" required /></label>
+          <label for="glosado">Glosa inicial (R$)<input id="glosado" type="number" min="0" max="100000000" step="0.01" required /></label>
+          <label for="recuperado-glosa">Glosa revertida e confirmada (R$)<input id="recuperado-glosa" type="number" min="0" max="100000000" step="0.01" required /></label>
+        </div>
+        <div class="actions"><button id="calcular-glosa" type="submit" class="btn btn-primary" disabled>Calcular glosas</button><button type="reset" class="btn btn-secondary">Limpar</button></div>
+        <output id="glosa-result" aria-live="polite">Preencha os campos para calcular.</output>
+      </form>
+      <p>Taxa inicial = glosa inicial ÷ valor apresentado × 100. Glosa residual = glosa inicial − reversões confirmadas. Valor após glosas = valor apresentado − glosa residual. Exemplo fictício: R$ 10.000 apresentados, R$ 800 glosados e R$ 300 revertidos resultam em taxa inicial de 8%, glosa residual de R$ 500 (5%) e valor após glosas de R$ 9.500.</p>
+      <p>O valor após glosas não representa necessariamente dinheiro recebido, pois não considera prazos, impostos, retenções ou outros ajustes. Não determina automaticamente descontos nos repasses profissionais. As regras contratuais devem ser verificadas. Consulte o <a href="https://www.gov.br/ans/pt-br/acesso-a-informacao/perfil-do-setor/dados-e-indicadores-do-setor/painel-de-indicadores-de-glosa">painel de glosas da ANS</a>; esta calculadora usa uma convenção operacional própria, não uma reprodução dos indicadores oficiais.</p>
+    </section>
     <section aria-labelledby="pesquisa">
       <h2 id="pesquisa">Pesquisa e transparência</h2>
-      <p>Esta página apresenta uma ferramenta editorial original, com método explícito e exemplo fictício. Ainda não publicamos uma pesquisa de campo ou um levantamento de taxas de faltas entre clínicas. Não há média nacional, amostra ou benchmark real informado pelo Observatório.</p>
+      <p>Esta página apresenta ferramentas editoriais originais, com método explícito e exemplo fictício. Ainda não publicamos uma pesquisa de campo ou um levantamento de taxas de faltas entre clínicas. Não há média nacional, amostra ou benchmark real informado pelo Observatório.</p>
       <p>Um eventual levantamento publicará período, critérios de inclusão, definição dos indicadores, número de participantes, denominadores, resultados agregados e limitações. Esta ferramenta não recruta participantes nem coleta dados clínicos.</p>
       <p>Veja outros <a href="/recursos/">materiais gratuitos para clínicas</a> e as <a href="/perguntas-frequentes/">perguntas frequentes sobre gestão clínica</a>.</p>
     </section>
@@ -70,6 +85,25 @@ const description = 'Calcule a taxa de faltas sem aviso, a recuperação de hor�
     form.addEventListener('reset', () => {result.textContent = initial;});
     form.addEventListener('input', () => {result.textContent = 'Calcule novamente para atualizar os resultados.';});
     button.disabled = false;
+  }
+  import { calcularGlosas } from '../utils/glosas.mjs';
+  const gf = document.querySelector<HTMLFormElement>('#glosa-form');
+  const gr = document.querySelector<HTMLOutputElement>('#glosa-result');
+  const gb = document.querySelector<HTMLButtonElement>('#calcular-glosa');
+  const gi = ['faturado','glosado','recuperado-glosa'].map(id => document.querySelector<HTMLInputElement>('#'+id));
+  const moeda = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+  if(gf && gr && gb && gi.every(Boolean)){
+    gf.addEventListener('submit', e => {
+      e.preventDefault();
+      if(!gf.reportValidity()) return;
+      try {
+        const x = calcularGlosas(gi[0]!.valueAsNumber,gi[1]!.valueAsNumber,gi[2]!.valueAsNumber);
+        gr.textContent = 'Taxa inicial: '+pct(x.taxaInicial)+' · Taxa residual: '+pct(x.taxaResidual)+' · Glosa residual: '+moeda.format(x.residual)+' · Valor após glosas: '+moeda.format(x.liquido);
+      } catch(e){gr.textContent=e instanceof Error ? e.message : 'Revise os valores.';}
+    });
+    gf.addEventListener('reset',()=>{gr.textContent='Preencha os campos para calcular.';});
+    gf.addEventListener('input',()=>{gr.textContent='Calcule novamente para atualizar os resultados.';});
+    gb.disabled=false;
   }
 </script>
 <style>
