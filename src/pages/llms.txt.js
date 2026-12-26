@@ -26,6 +26,7 @@ export async function GET({ site }) {
     `- [Página inicial](${origin}/)`,
     `- [Todos os artigos](${origin}/artigos/)`,
     `- [Perguntas frequentes](${origin}/perguntas-frequentes/): respostas por tema com links aos artigos de origem.`,
+    `- [Observatório TerapeutaAI](${origin}/observatorio/): simulador de faltas e aproveitamento; metodologia explícita, sem resultados de pesquisa de campo.`,
     `- [Política editorial](${origin}/politica-editorial/)`,
     `- [Sobre o blog](${origin}/sobre/)`,
     `- [Fontes e referências](${origin}/fontes/)`,

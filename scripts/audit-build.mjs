@@ -183,6 +183,9 @@ else {
   for (const id of expected) if (!faqHtml.includes('/artigos/' + id + '/') || !sitemapUrls.includes(origin + '/artigos/' + id + '/')) fail('FAQ', 'artigo fonte ausente: ' + id);
   if (!readFileSync(join(root, 'llms.txt'), 'utf8').includes(faqUrl)) fail('FAQ', 'central ausente do llms.txt');
 }
+const obsUrl = origin + '/observatorio/';
+if (!sitemapUrls.includes(obsUrl) || !existsSync(join(root, 'observatorio', 'index.html'))) fail('Observatório', 'página ausente do sitemap ou build');
+else if (!readFileSync(join(root, 'llms.txt'), 'utf8').includes(obsUrl)) fail('Observatório', 'página ausente do llms.txt');
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exit(1);
