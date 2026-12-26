@@ -1,13 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { authorProfiles } from '../../data/authors';
+import { authorProfiles, authorPerson } from '../../data/authors';
 
 const profile = authorProfiles['Juliano Lima'];
 
 const articles = (await getCollection('articles')).filter(({ data }) => !data.draft && data.author === 'Juliano Lima').sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 const authorUrl = 'https://blog.terapeutaai.com.br/autores/juliano-lima/';
-const imageUrl = 'https://blog.terapeutaai.com.br/images/foto-rosto-juliano-lima.webp';
 ---
 
 <BaseLayout
@@ -19,40 +18,7 @@ const imageUrl = 'https://blog.terapeutaai.com.br/images/foto-rosto-juliano-lima
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    mainEntity: {
-      '@type': 'Person',
-      '@id': authorUrl + '#person',
-      name: 'Juliano Lima',
-      alternateName: 'Juliano de Rocha e Lima Rodrigues',
-      url: authorUrl,
-      image: imageUrl,
-      jobTitle: 'Musicoterapeuta, escritor e fundador do TerapeutaAI HUB',
-      affiliation: {
-        '@type': 'Organization',
-        '@id': 'https://terapeutaai.com.br/#organization',
-        logo: 'https://blog.terapeutaai.com.br/images/logomarca-terapeuta-ai-2-.png',
-        name: 'TerapeutaAI',
-        url: 'https://terapeutaai.com.br'
-      },
-      identifier: 'ABMT 182-PR',
-      description: `${profile.role} ${profile.credentials} ${profile.bio}`,
-      knowsAbout: [
-        'Musicoterapia',
-        'ABA',
-        'TEA',
-        'Neurodesenvolvimento',
-        'TDAH',
-        'Saúde mental',
-        'Tecnologia para profissionais da saúde',
-        'Gestão clínica',
-        'TerapeutaAI HUB'
-      ],
-      sameAs: [
-        'https://www.instagram.com/julianolima.mt',
-        'https://www.linkedin.com/in/julianolimamt/',
-        'https://terapeutaai.com.br'
-      ]
-    }
+    mainEntity: authorPerson(profile)
   })} />
 
   <section class="author-hero">
@@ -63,11 +29,7 @@ const imageUrl = 'https://blog.terapeutaai.com.br/images/foto-rosto-juliano-lima
         <h1>Juliano Lima</h1>
         <p class="lead">{profile.role} {profile.credentials}</p>
         <p>{profile.bio}</p>
-        <div class="author-links">
-          <a href="https://www.instagram.com/julianolima.mt" target="_blank" rel="noopener noreferrer">Instagram</a>
-          <a href="https://www.linkedin.com/in/julianolimamt/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://terapeutaai.com.br" target="_blank" rel="noopener noreferrer">TerapeutaAI HUB</a>
-        </div>
+        <div class="author-links">{profile.links.map(link => <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>)}</div>
       </div>
     </div>
   </section>

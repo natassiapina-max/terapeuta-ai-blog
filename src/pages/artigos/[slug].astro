@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { imageDimensions } from '../../utils/imageDimensions';
-import { authorProfiles } from '../../data/authors';
+import { authorProfiles, authorPerson } from '../../data/authors';
 import { selectRelatedArticles } from '../../data/articleTopics.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -186,17 +186,7 @@ const authorProfile = authorProfiles[data.author] ?? null;
     abstract: summaryText,
     datePublished: data.pubDate.toISOString(),
     dateModified: (data.updatedDate ?? data.pubDate).toISOString(),
-    author: {
-      '@type': authorProfile ? 'Person' : 'Organization',
-      '@id': authorProfile ? authorProfile.url + '#person' : undefined,
-      name: data.author,
-      url: authorProfile?.url ?? 'https://blog.terapeutaai.com.br/sobre',
-      image: authorProfile ? new URL(authorProfile.image, 'https://blog.terapeutaai.com.br').href : undefined,
-      jobTitle: authorProfile?.role.replace(/\.$/, ''),
-      description: authorProfile ? `${authorProfile.credentials} ${authorProfile.bio}` : undefined,
-      sameAs: authorProfile?.sameAs,
-      knowsAbout: authorProfile?.knowsAbout
-    },
+    author: authorProfile ? authorPerson(authorProfile) : { '@type': 'Organization', name: data.author, url: 'https://blog.terapeutaai.com.br/sobre/' },
     citation: data.sources?.map((source) => ({
       '@type': 'CreativeWork',
       name: source.label,
