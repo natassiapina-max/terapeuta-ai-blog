@@ -31,6 +31,22 @@ const sitemapDates = new Map([...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].ma
 ]));
 const fail = (page, message) => failures.push(`${page}: ${message}`);
 
+const authorEntities = new Map();
+for (const slug of ['juliano-lima', 'natassia-pina', 'suely-rodrigues']) {
+  const page = origin + '/autores/' + slug + '/';
+  const html = readFileSync(join(root, 'autores', slug, 'index.html'), 'utf8');
+  const profiles = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+    .map(match => JSON.parse(match[1])).filter(schema => schema['@type'] === 'ProfilePage');
+  const person = profiles[0]?.mainEntity;
+  if (profiles.length !== 1 || person?.['@type'] !== 'Person' || person?.['@id'] !== page + '#person' ||
+      !person?.identifier?.propertyID || !person?.identifier?.value || person?.sameAs?.some(url => url.replace(/\/$/, '') === 'https://terapeutaai.com.br')) {
+    fail(page, 'entidade Person ou identificador profissional inválido');
+  } else {
+    authorEntities.set(person.name, person);
+    for (const url of person.sameAs ?? []) if (!tags(html, 'a').some(tag => attr(tag, 'href') === url)) fail(page, 'sameAs sem link visível na página: ' + url);
+  }
+}
+
 for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
   const pathname = '/' + file.slice(root.length + 1).replace(/index\.html$/, '');
@@ -111,6 +127,8 @@ for (const file of htmlFiles) {
     const article = allSchemas.find((schema) => ['BlogPosting', 'Article'].includes(schema['@type']));
     if (!article?.author?.name || !article?.datePublished || !article?.image?.length) fail(pathname, 'schema de artigo incompleto');
     if (article) {
+      const expectedPerson = authorEntities.get(article.author?.name);
+      if (expectedPerson && JSON.stringify(expectedPerson) !== JSON.stringify(article.author)) fail(pathname, 'entidade Person diverge do perfil de autoria');
       const modified = Date.parse(article.dateModified ?? article.datePublished);
       const published = Date.parse(article.datePublished);
       if (!Number.isFinite(modified) || !Number.isFinite(published) || modified < published) fail(pathname, 'datas editoriais inválidas');

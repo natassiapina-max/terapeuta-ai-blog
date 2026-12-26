@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { authorProfiles } from '../../data/authors';
+import { authorProfiles, authorPerson } from '../../data/authors';
 
 const profile = authorProfiles['Natassia Pina'];
 const articles = (await getCollection('articles'))
@@ -18,16 +18,7 @@ const articles = (await getCollection('articles'))
   <script type="application/ld+json" set:html={JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'ProfilePage',
-    mainEntity: {
-      '@type': 'Person',
-      '@id': profile.url + '#person',
-      name: profile.name,
-      url: profile.url,
-      image: new URL(profile.image, 'https://blog.terapeutaai.com.br').href,
-      jobTitle: 'Musicoterapeuta, Neuropsicopedagoga e autora',
-      description: profile.credentials + ' ' + profile.bio,
-      knowsAbout: profile.knowsAbout
-    }
+    mainEntity: authorPerson(profile)
   })} />
   <section class="author-hero">
     <div class="container author-grid">
