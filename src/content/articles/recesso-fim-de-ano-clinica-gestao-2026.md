@@ -5,6 +5,7 @@ description: "Um checklist para organizar agenda, equipe, comunicação e rotina
 category: "Gestão Clínica"
 categorySlug: "gestao-clinica"
 pubDate: 2026-11-22
+updatedDate: 2026-12-26
 author: "Juliano Lima"
 readTime: 8
 featured: false
@@ -18,6 +19,11 @@ tags:
   - organização de agenda
   - planejamento 2027
   - rotina administrativa
+sources:
+  - label: "ANPD — Guia de segurança da informação para agentes de tratamento de pequeno porte"
+    url: "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/processo-guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte.pdf"
+  - label: "Sebrae — O que é o fluxo de caixa e como aplicá-lo no seu negócio"
+    url: "https://meuatendimento.sebrae.com.br/sites/PortalSebrae/artigos/fluxo-de-caixa-o-que-e-e-como-implantar,b29e438af1c92410VgnVCM100000b272010aRCRD"
 faqs:
   - question: "Com quanta antecedência a clínica deve comunicar o recesso?"
     answer: "Não há um prazo único que sirva para toda clínica. Comunique assim que as datas estiverem definidas e antes que pacientes e equipe precisem tomar decisões sobre horários, pagamentos ou continuidade dos atendimentos."
@@ -127,3 +133,9 @@ Um recesso organizado não depende de resolver tudo antes do fim do ano. Depende
 ---
 
 **Sobre o autor:** Juliano Lima escreve sobre gestão, tecnologia e organização de clínicas.
+
+## Nota sobre as referências
+
+O checklist é uma proposta editorial de organização, não um protocolo oficial de recesso. Para as etapas de proteção de informações, o guia da ANPD oferece orientações sobre acesso e segurança. Para as etapas financeiras, o Sebrae orienta registrar recebimentos e pagamentos e projetar compromissos.
+
+*Referências complementares acrescentadas em 26/12/2026.*

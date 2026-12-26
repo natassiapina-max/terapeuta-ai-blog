@@ -25,6 +25,7 @@ export async function GET({ site }) {
     '',
     `- [Página inicial](${origin}/)`,
     `- [Todos os artigos](${origin}/artigos/)`,
+    `- [Perguntas frequentes](${origin}/perguntas-frequentes/): respostas por tema com links aos artigos de origem.`,
     `- [Política editorial](${origin}/politica-editorial/)`,
     `- [Sobre o blog](${origin}/sobre/)`,
     `- [Fontes e referências](${origin}/fontes/)`,

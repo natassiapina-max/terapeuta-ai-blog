@@ -2,6 +2,8 @@ import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { topicGroups, categoryGuides } from '../src/data/articleTopics.mjs';
 
+import { faqTopics } from '../src/data/faqTopics.mjs';
+
 const root = resolve('dist');
 const origin = 'https://blog.terapeutaai.com.br';
 const failures = [];
@@ -151,6 +153,17 @@ else {
     const url = new URL(href);
     if (url.origin === origin && !existsSync(localPath(url.pathname) ?? '')) fail('llms.txt', 'link interno ausente: ' + href);
   }
+}
+const faqUrl = origin + '/perguntas-frequentes/';
+const faqFile = join(root, 'perguntas-frequentes', 'index.html');
+if (!sitemapUrls.includes(faqUrl) || !existsSync(faqFile)) fail('FAQ', 'central ausente do sitemap ou build');
+else {
+  const faqHtml = readFileSync(faqFile, 'utf8');
+  const entries = [...faqHtml.matchAll(/data-faq-source=["']([^"']+)["']/g)].map(match => match[1]);
+  const expected = faqTopics.flatMap(([, , questions]) => questions.map(([id]) => id));
+  if (entries.length !== expected.length || new Set(entries).size !== expected.length || expected.some(id => !entries.includes(id))) fail('FAQ', 'perguntas ausentes ou duplicadas');
+  for (const id of expected) if (!faqHtml.includes('/artigos/' + id + '/') || !sitemapUrls.includes(origin + '/artigos/' + id + '/')) fail('FAQ', 'artigo fonte ausente: ' + id);
+  if (!readFileSync(join(root, 'llms.txt'), 'utf8').includes(faqUrl)) fail('FAQ', 'central ausente do llms.txt');
 }
 if (failures.length) {
   console.error(failures.join('\n'));

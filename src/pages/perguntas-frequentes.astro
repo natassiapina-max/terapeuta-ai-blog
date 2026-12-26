@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { faqTopics } from '../data/faqTopics.mjs';
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+const groups = faqTopics.map(([name, slug, questions]) => ({
+  name, slug, questions: questions.map(([id, question]) => {
+    const article = articles.find(item => item.id === id);
+    if (!article || !article.data.directAnswer || article.data.categorySlug !== slug) throw new Error('FAQ sem artigo público e resposta correspondente: ' + id);
+    return { id, question, answer: article.data.directAnswer, title: article.data.title, author: article.data.author };
+  })
+}));
+const count = groups.reduce((sum, group) => sum + group.questions.length, 0);
+const canonical = new URL('/perguntas-frequentes/', Astro.site).href;
+---
+<BaseLayout title="Perguntas frequentes sobre gestão clínica e saúde | TerapeutaAI" description="Respostas diretas para dúvidas sobre gestão clínica, musicoterapia, desenvolvimento infantil, inteligência artificial, prontuário, LGPD, marketing e carreira.">
+  <section class="faq-heading container">
+    <nav aria-label="Breadcrumb"><a href="/">Início</a><span> / Perguntas frequentes</span></nav>
+    <h1>Perguntas frequentes</h1>
+    <p>Encontre respostas sobre saúde, terapias, gestão clínica e tecnologia. Cada resposta é extraída de um artigo do Blog TerapeutaAI, com autoria e referências disponíveis na leitura completa.</p>
+    <nav class="faq-topics" aria-label="Temas das perguntas">
+      {groups.map(group => <a href={'#' + group.slug}>{group.name}</a>)}
+    </nav>
+  </section>
+  <div class="faq-content container">
+    {groups.map(group => <section id={group.slug} class="faq-group" aria-labelledby={'titulo-' + group.slug}>
+      <div class="faq-group-heading"><h2 id={'titulo-' + group.slug}>{group.name}</h2><a href={'/' + group.slug + '/'}>Ver artigos do tema →</a></div>
+      <div class="faq-grid">
+        {group.questions.map(item => <article class="faq-answer" data-faq-source={item.id}>
+          <h3>{item.question}</h3>
+          <p>{item.answer}</p>
+          <p class="faq-source">Fonte: <a href={'/artigos/' + item.id + '/'}>{item.title}</a><span> — {item.author}</span></p>
+        </article>)}
+      </div>
+    </section>)}
+    <aside class="faq-disclaimer"><p>Conteúdo educativo. As respostas não substituem avaliação individual ou orientação clínica, jurídica ou contábil. Consulte os artigos completos e as fontes para conhecer o contexto e as limitações.</p><a href="/politica-editorial/">Política editorial</a> · <a href="/fontes/">Fontes e referências</a></aside>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    '@id': canonical + '#collection',
+    url: canonical,
+    name: 'Perguntas frequentes | Blog TerapeutaAI',
+    inLanguage: 'pt-BR',
+    isPartOf: { '@id': 'https://blog.terapeutaai.com.br/#website' },
+    mainEntity: { '@type': 'ItemList', numberOfItems: count,
+      itemListElement: groups.flatMap(group => group.questions).map((item, index) => ({ '@type': 'ListItem', position: index + 1, url: new URL('/artigos/' + item.id + '/', Astro.site).href, name: item.title })) }
+  })} />
+  <script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Início',item: new URL('/',Astro.site).href},{'@type':'ListItem',position:2,name:'Perguntas frequentes',item:canonical}]})} />
+</BaseLayout>
+<style>
+.faq-heading { padding-top: 76px; padding-bottom: 42px; }
+.faq-heading > nav:first-child { color: var(--text-soft); font-size: .85rem; margin-bottom: 24px; }
+.faq-heading h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; margin: 0 0 20px; }
+.faq-heading > p { max-width: 780px; color: var(--text-soft); line-height: 1.7; }
+.faq-topics { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 25px; }
+.faq-topics a { border: 1px solid var(--border); background: var(--surface-soft); color: var(--deep); border-radius: 12px; padding: 10px 14px; text-decoration: none; font-size: .86rem; font-weight: 600; }
+.faq-topics a:hover, .faq-topics a:focus-visible { border-color: var(--purple); }
+.faq-content { padding-bottom: 64px; }
+.faq-group { padding: 25px 0 35px; scroll-margin-top: 115px; }
+.faq-group-heading { display: flex; gap: 12px 20px; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 18px; }
+.faq-group-heading h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin: 0; }
+.faq-group-heading > a { font-size: .85rem; color: var(--violet); }
+.faq-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.faq-answer { border: 1px solid var(--border); border-radius: 18px; padding: 24px; background: white; overflow-wrap: anywhere; }
+.faq-answer h3 { color: var(--deep); margin: 0 0 12px; font-size: 1.08rem; line-height: 1.4; }
+.faq-answer p { color: var(--text-soft); line-height: 1.6; font-size: .94rem; }
+.faq-answer .faq-source { font-size: .8rem; border-top: 1px solid var(--border); padding-top: 14px; margin-bottom: 0; }
+.faq-source a, .faq-disclaimer a { color: var(--violet); text-decoration: underline; }
+.faq-disclaimer { padding: 20px; border: 1px solid var(--border); border-radius: 16px; color: var(--text-soft); font-size: .85rem; }
+@media (max-width: 720px) { .faq-grid { grid-template-columns: 1fr; } .faq-heading { padding-top: 46px; } .faq-answer { padding: 18px; } }
+</style>
