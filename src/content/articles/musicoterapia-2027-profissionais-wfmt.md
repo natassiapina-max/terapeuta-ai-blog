@@ -50,6 +50,8 @@ A definição mundial lista experiências como escutar, cantar, tocar instrument
 
 Isso envolve explicar por que determinada proposta foi escolhida, observar como a pessoa participa e revisar a condução quando necessário. A mesma música ou atividade não precisa produzir a mesma experiência em pessoas diferentes.
 
+Leia também: [como funciona a musicoterapia infantil](/artigos/musicoterapia-infantil-como-funciona/).
+
 ## 2. Acompanhar formação, ética e responsabilidade profissional
 
 A revisão da WFMT enfatiza que a prática depende de educação profissional, treinamento clínico e responsabilidade ética. Em vez de buscar uma técnica isolada para aplicar em qualquer caso, vale acompanhar debates de associações, espaços de formação e publicações da área.

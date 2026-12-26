@@ -51,6 +51,8 @@ Para quem administra uma clínica, isso exige atenção a três frentes que se c
 
 A regra aplicável depende da situação de cada empresa. Uma clínica com várias especialidades, por exemplo, pode precisar olhar para a natureza e a classificação de cada serviço, além do regime tributário da pessoa jurídica.
 
+Leia também: [organização do fluxo de caixa da clínica](/artigos/fluxo-de-caixa-para-clinicas/).
+
 ## Simples Nacional e regime regular: são escolhas diferentes
 
 Um ponto que merece atenção é não confundir a opção pelo Simples Nacional com a opção de apurar IBS e CBS pelo regime regular, fora do recolhimento unificado do Simples. São decisões diferentes, com prazos e efeitos próprios.

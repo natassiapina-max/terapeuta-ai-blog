@@ -44,6 +44,8 @@ Para falar, o cérebro planeja e coordena uma sequência de movimentos rápidos 
 
 A AFI é diferente de uma dificuldade causada principalmente por fraqueza muscular. Também não é sinônimo de atraso de linguagem: uma criança pode ter desafios motores para falar e, ao mesmo tempo, apresentar necessidades próprias de linguagem. Uma avaliação cuidadosa considera o perfil completo da criança.
 
+Leia também: [o que observar quando a criança demora a falar](/artigos/crianca-demora-a-falar-o-que-observar/).
+
 ## O que a família pode observar?
 
 Alguns padrões podem justificar uma conversa com um fonoaudiólogo. Entre eles estão:

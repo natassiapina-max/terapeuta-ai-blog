@@ -49,6 +49,8 @@ Por isso, o trabalho fonoaudiológico começa pela observação e pela escuta: c
 
 O objetivo não é encaixar todas as pessoas em um mesmo padrão. É construir estratégias adequadas às necessidades e possibilidades de cada uma. O Ministério da Saúde descreve a atuação fonoaudiológica em diferentes aspectos, incluindo linguagem, voz, audição, fala e deglutição.
 
+Leia também: [comunicação alternativa e desenvolvimento da fala](/artigos/comunicacao-alternativa-autismo-desenvolvimento-fala/).
+
 ## Comunicação também é autonomia
 
 Quando alguém consegue expressar uma escolha, pedir ajuda, recusar algo ou compartilhar uma ideia, ganha mais participação nas decisões do cotidiano. Às vezes, esse avanço aparece em uma palavra nova. Em outras situações, está no uso mais funcional de um gesto, de uma prancha de comunicação ou de outro recurso.

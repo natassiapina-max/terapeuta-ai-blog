@@ -49,6 +49,8 @@ A criança pode se comunicar apontando, olhando, levando o adulto até algo que 
 
 Essas observações não servem para diagnosticar. Ajudam a descrever o que acontece em casa, na escola ou em outros ambientes para que a equipe possa entender melhor as necessidades da criança.
 
+Leia também: [sinais e avaliação da apraxia de fala na infância](/artigos/apraxia-fala-infancia-sinais-avaliacao/).
+
 ## Marcos do desenvolvimento são referências, não diagnóstico
 
 Materiais como a Caderneta da Criança e as listas de marcos do desenvolvimento ajudam famílias e profissionais a acompanhar habilidades ao longo do tempo. Eles não substituem uma avaliação individual e não devem ser usados para rotular ou comparar crianças.

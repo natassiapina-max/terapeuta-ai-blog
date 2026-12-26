@@ -40,6 +40,8 @@ Anamnese psicológica é uma entrevista utilizada para conhecer aspectos relevan
 
 Ela não deve ser confundida com um teste psicológico ou tratada, isoladamente, como diagnóstico. A avaliação psicológica é um processo estruturado, que considera a demanda e a finalidade da avaliação e pode integrar diferentes fontes de informação. O Conselho Federal de Psicologia inclui entrevistas e anamnese entre as fontes fundamentais de informação nesse processo. A escolha dos procedimentos cabe à psicóloga ou ao psicólogo, conforme o contexto profissional.
 
+Leia também: [prontuário eletrônico para profissionais da saúde](/artigos/prontuario-eletronico-para-profissionais-da-saude/).
+
 ## Para que serve na prática clínica?
 
 A entrevista inicial pode ajudar a:

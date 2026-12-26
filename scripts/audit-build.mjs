@@ -23,6 +23,10 @@ const localPath = (pathname) => {
 };
 const sitemap = readFileSync(join(root, 'sitemap-0.xml'), 'utf8');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => decode(match[1]));
+const sitemapDates = new Map([...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(match => [
+  match[1].match(/<loc>([^<]+)<\/loc>/)?.[1],
+  match[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]
+]));
 const fail = (page, message) => failures.push(`${page}: ${message}`);
 
 for (const file of htmlFiles) {
@@ -104,6 +108,13 @@ for (const file of htmlFiles) {
     if (curations.length && !relatedLinks.some(href => curations.some(id => href === origin + '/artigos/' + id + '/'))) fail(pathname, 'nenhum artigo relacionado da curadoria temática');
     const article = allSchemas.find((schema) => ['BlogPosting', 'Article'].includes(schema['@type']));
     if (!article?.author?.name || !article?.datePublished || !article?.image?.length) fail(pathname, 'schema de artigo incompleto');
+    if (article) {
+      const modified = Date.parse(article.dateModified ?? article.datePublished);
+      const published = Date.parse(article.datePublished);
+      if (!Number.isFinite(modified) || !Number.isFinite(published) || modified < published) fail(pathname, 'datas editoriais inválidas');
+      else if (sitemapDates.get(page.href) !== new Date(modified).toISOString().slice(0, 10)) fail(pathname, 'lastmod divergente da data editorial');
+      if (article.author?.sameAs?.some(url => url.replace(/\/$/, '') === 'https://terapeutaai.com.br')) fail(pathname, 'site do produto não deve identificar Pessoa em sameAs');
+    }
     if (!allSchemas.some((schema) => schema['@type'] === 'BreadcrumbList')) fail(pathname, 'breadcrumb estruturado ausente');
     if (html.includes('data-faq-fallback')) {
       const faqSchema = allSchemas.find((schema) => schema['@type'] === 'FAQPage');

@@ -52,6 +52,8 @@ Outras perguntas possíveis:
 
 O adulto mantém a condução do encontro. A criança recebe espaço para participar sem ficar responsável por decidir o plano terapêutico.
 
+Leia também: [o brincar no desenvolvimento infantil](/artigos/brincar-desenvolvimento-infantil-familia-clinica/).
+
 ## A resposta pode vir sem palavras
 
 A participação não depende apenas da fala. A criança pode apontar, olhar para um objeto, escolher uma imagem, usar gestos, escrever ou recorrer a recursos de comunicação alternativa. Também pode demonstrar uma preferência aproximando-se de uma opção ou afastando-se dela.

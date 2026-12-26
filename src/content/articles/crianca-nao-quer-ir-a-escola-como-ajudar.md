@@ -55,6 +55,8 @@ Como ponto de partida para uma conversa, a família pode observar se houve algum
 
 A lista não é um instrumento diagnóstico. O objetivo é reunir observações e perguntar à criança e à escola o que pode estar acontecendo. O Ministério da Saúde orienta que dúvidas e preocupações sobre o desenvolvimento sejam levadas a um profissional de saúde. [Ministério da Saúde — Desenvolvimento Infantil](https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/primeira-infancia/desenvolvimento-infantil).
 
+Leia também: [orientação às famílias entre sessões terapêuticas](/artigos/orientacao-familias-entre-sessoes-terapeutas/).
+
 ## Como conversar com a criança?
 
 Escolha um momento tranquilo, sem pressa e, se possível, fora da correria de sair de casa. Use perguntas abertas, uma de cada vez:

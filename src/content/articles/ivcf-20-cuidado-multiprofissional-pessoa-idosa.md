@@ -50,6 +50,8 @@ Na página dedicada à saúde da pessoa idosa, o Ministério da Saúde informa q
 
 Essa visão mais ampla pode ajudar a equipe a perceber necessidades que pedem atenção coordenada. Uma dificuldade de mobilidade, por exemplo, pode envolver segurança no domicílio, revisão do plano de cuidado, avaliação profissional ou conversa com familiares e cuidadores — de acordo com o contexto e as competências de cada integrante da equipe.
 
+Leia também: [atenção domiciliar à pessoa idosa no SUS](/artigos/padi-brasil-atencao-domiciliar-pessoa-idosa-sus/).
+
 ## Da informação à coordenação do cuidado
 
 Um registro só gera valor quando ajuda a definir o próximo passo. Para transformar a aplicação em cuidado compartilhado, a equipe pode organizar a conversa em torno de perguntas práticas:

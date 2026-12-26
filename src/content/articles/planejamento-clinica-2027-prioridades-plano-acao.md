@@ -52,6 +52,8 @@ Algumas perguntas podem orientar essa revisão:
 
 A ideia não é produzir um relatório longo. É identificar padrões que ajudem a escolher onde concentrar atenção.
 
+Leia também: [indicadores para acompanhar a evolução da clínica](/artigos/indicadores-gestao-clinica-crescimento/).
+
 ## Escolha poucas prioridades
 
 Quando tudo entra como prioridade, fica difícil decidir o que fazer primeiro. Selecione até três temas para o primeiro trimestre e explique por que cada um merece atenção agora.
