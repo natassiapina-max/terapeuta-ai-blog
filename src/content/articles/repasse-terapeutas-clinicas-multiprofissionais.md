@@ -5,6 +5,7 @@ description: "Saiba como organizar e calcular os repasses dos terapeutas, reduzi
 category: "Gestão Clínica"
 categorySlug: "gestao-clinica"
 pubDate: 2026-12-16
+updatedDate: 2026-12-26
 author: "Juliano Lima"
 readTime: 5
 featured: false
@@ -18,6 +19,11 @@ tags:
   - clínicas multiprofissionais
   - sistema de gestão clínica
   - produtividade da equipe
+sources:
+  - label: "Sebrae — O que é o fluxo de caixa e como aplicá-lo no seu negócio"
+    url: "https://meuatendimento.sebrae.com.br/sites/PortalSebrae/artigos/fluxo-de-caixa-o-que-e-e-como-implantar,b29e438af1c92410VgnVCM100000b272010aRCRD"
+  - label: "Brasil — Código Civil, Lei nº 10.406/2002, arts. 593 a 609 (prestação de serviços)"
+    url: "https://planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm"
 faqs:
   - question: "Como calcular o repasse por sessão realizada?"
     answer: "Multiplique o número de sessões elegíveis pelo valor de repasse acordado por sessão. Por exemplo, 100 sessões elegíveis a R$ 60 correspondem a R$ 6.000, antes de eventuais ajustes previstos em contrato."
@@ -106,3 +112,9 @@ A tecnologia não elimina a necessidade de gestão. Ela permite que a gestão se
 **Transparência editorial:** conteúdo preparado com apoio de IA e revisado e aprovado para publicação pelo autor, Juliano Lima.
 
 **Aviso:** os exemplos são hipotéticos. As regras de repasse devem respeitar os contratos e as obrigações aplicáveis à clínica; consulte os profissionais responsáveis por questões contábeis ou jurídicas específicas.
+
+## Nota sobre as referências
+
+O guia de fluxo de caixa do Sebrae é uma referência geral para registrar recebimentos e pagamentos, não uma regra de cálculo de repasses. Para contratos civis de prestação de serviços, o Código Civil trata da remuneração e das condições de prestação; o art. 593 delimita sua aplicação aos casos não regulados pela legislação trabalhista ou especial. Os exemplos deste artigo são simulações e não representam dados de pesquisa ou regras universais.
+
+*Referências complementares acrescentadas em 26/12/2026.*

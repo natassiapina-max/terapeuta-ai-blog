@@ -5,6 +5,7 @@ description: "Saiba como organizar o primeiro contato, acolher as famílias e in
 category: "Gestão Clínica"
 categorySlug: "gestao-clinica"
 pubDate: 2026-12-18
+updatedDate: 2026-12-26
 author: "Natassia Pina"
 readTime: 4
 featured: false
@@ -18,6 +19,11 @@ tags:
   - comunicação com famílias
   - gestão clínica
   - equipe multiprofissional
+sources:
+  - label: "Ministério da Saúde — Acolhimento, Política Nacional de Humanização (SUS)"
+    url: "https://bvsms.saude.gov.br/acolhimento/"
+  - label: "ANPD — Guia de segurança da informação para agentes de tratamento de pequeno porte"
+    url: "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/processo-guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte.pdf"
 faqs:
   - question: "Quando começa o acolhimento de um novo paciente?"
     answer: "No primeiro contato da família com a clínica, antes mesmo da sessão, com escuta, orientações claras e organização dos próximos passos."
@@ -85,3 +91,9 @@ Uma clínica organizada não é apenas aquela que mantém seus horários e docum
 **Transparência comercial:** este blog integra o ecossistema TerapeutaAI.
 
 **Transparência editorial:** conteúdo preparado com apoio de IA, de autoria de Natassia Pina, aprovado para publicação por Juliano Lima.
+
+## Nota sobre as referências
+
+Esse roteiro editorial de acolhimento se inspira nas orientações de escuta e organização do percurso do usuário da Política Nacional de Humanização do SUS, sem transpor automaticamente suas regras para clínicas privadas. Para a proteção das informações, o guia da ANPD orienta controles de acesso e compartilhamento conforme o contexto do agente de tratamento.
+
+*Referências complementares acrescentadas em 26/12/2026.*
