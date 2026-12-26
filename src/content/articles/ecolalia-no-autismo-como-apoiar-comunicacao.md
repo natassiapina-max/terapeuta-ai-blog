@@ -50,6 +50,8 @@ Na ecolalia tardia, a frase aparece mais tarde. Pode ser uma fala de um vídeo, 
 
 Essas categorias descrevem quando a repetição acontece. Por si só, elas não explicam o motivo. O contexto e a forma como a criança usa a fala ajudam a equipe e a família a investigar o que pode estar acontecendo.
 
+Leia também: [comunicação aumentativa e alternativa no autismo](/artigos/comunicacao-alternativa-autismo-desenvolvimento-fala/).
+
 ## O que a repetição pode expressar?
 
 Em algumas situações, repetir uma frase pode fazer parte da comunicação, da participação em uma interação ou da organização da própria experiência. Em outras, pode ocorrer sem que seja possível identificar uma mensagem direta. A ecolalia também pode estar relacionada à autorregulação.

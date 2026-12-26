@@ -50,6 +50,8 @@ A rotina escolar costuma organizar partes do dia: hora de acordar, deslocamento,
 
 A National Autistic Society recomenda antecipar mudanças, planejar atividades e evitar uma programação cheia demais. As necessidades variam entre pessoas autistas; por isso, o planejamento deve partir do que é útil para aquela criança e sua família. [Veja as orientações sobre férias e viagens](https://www.autism.org.uk/advice-and-guidance/going-out-leisure-and-travel/going-on-holiday-tips-for-autistic-people-and-families).
 
+Leia também: [como planejar a pausa terapêutica com a família](/artigos/recesso-terapeutico-fim-de-ano-planejar-pausa-familia/).
+
 ## 1. Mostre o que muda — e o que continua
 
 Uma conversa simples pode ajudar: “Na próxima semana não terá aula. Na segunda vamos ficar em casa; na terça, visitar a vovó”. Para algumas crianças, fotos, desenhos ou cartões tornam essa informação mais fácil de acompanhar.

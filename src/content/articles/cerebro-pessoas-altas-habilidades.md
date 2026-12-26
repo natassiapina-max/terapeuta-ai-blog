@@ -39,6 +39,8 @@ A expressão **altas habilidades ou superdotação** pode ser usada de maneiras 
 
 Por isso, os resultados de um estudo nem sempre podem ser aplicados a todas as pessoas identificadas com altas habilidades. Uma revisão recente sobre o tema destaca que ainda há variação nos critérios usados para identificar os participantes das pesquisas.
 
+Leia também: [participação e escolhas da criança na sessão terapêutica](/artigos/participacao-crianca-escolhas-sessao-terapeutica/).
+
 ## O que pesquisas sobre cognição têm observado?
 
 Uma revisão sistemática publicada em 2024 analisou estudos com crianças e adolescentes identificados como intelectualmente dotados. Em média, alguns grupos tiveram melhores resultados em tarefas que envolviam memória de trabalho verbal, alternância da atenção, raciocínio geométrico e determinados aspectos do processamento de informações. Os pesquisadores também observaram diferenças em medidas de atividade cerebral durante algumas tarefas mais complexas.

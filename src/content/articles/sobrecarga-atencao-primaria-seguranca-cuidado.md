@@ -46,6 +46,8 @@ Na amostra, 73,8% dos participantes foram classificados com alta carga de trabal
 
 Isso não significa que uma jornada ou pontuação isolada determine a qualidade de um atendimento. O estudo identificou padrões na percepção dos trabalhadores e aponta questões que os serviços podem investigar em sua própria realidade.
 
+Leia também: [organização do trabalho na rotina clínica](/artigos/sobrecarga-rotina-clinica-organizar-trabalho/).
+
 ## O que significa “cultura de segurança”
 
 Cultura de segurança é o conjunto de práticas e condições que ajuda uma equipe a prevenir danos, comunicar riscos e aprender com situações que não saíram como esperado. Ela aparece em atitudes cotidianas: como se compartilha uma informação importante, se há clareza sobre quem acompanha cada etapa e como a gestão responde quando alguém sinaliza um problema.

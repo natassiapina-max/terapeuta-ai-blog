@@ -53,6 +53,8 @@ Esses temas se relacionam à organização do serviço. Uma pesquisa de satisfa�
 
 Uma boa pergunta de partida é: **“Que decisão poderemos tomar com as respostas?”** Se a equipe não consegue imaginar uma ação possível, talvez a pergunta não seja necessária.
 
+Leia também: [indicadores de gestão clínica](/artigos/indicadores-gestao-clinica-crescimento/).
+
 ## Faça poucas perguntas e use linguagem simples
 
 Questionários longos exigem mais tempo e podem reduzir a disposição para responder. Prefira perguntas curtas, cada uma com um propósito definido. Evite termos internos da clínica que talvez não sejam claros para pacientes ou familiares.

@@ -58,6 +58,8 @@ Observe, por exemplo, se a criança:
 
 Essas observações não servem para fazer um diagnóstico em casa. Elas ajudam a descrever a situação para a equipe de saúde.
 
+Leia também: [sensibilidade a sons e apoio à criança](/artigos/sensibilidade-sons-criancas-como-ajudar/).
+
 ## Como apoiar a criança durante as refeições
 
 ### 1. Observe antes de tentar mudar

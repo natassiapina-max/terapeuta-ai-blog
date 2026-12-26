@@ -45,6 +45,8 @@ A Organização Mundial da Saúde (OMS) escolheu para 2026 a mensagem “Bebês 
 
 Há uma mudança de data neste ano: a OMS passou a observar oficialmente o Dia Mundial da Prematuridade em **15 de novembro**, em vez da data tradicional de 17 de novembro. A mudança foi feita para evitar a sobreposição com outro dia mundial oficial. Ações locais podem manter a programação em 17 de novembro; por isso, vale conferir o calendário da iniciativa da sua cidade ou instituição.
 
+Leia também: [organização dos registros na caderneta digital da criança](/artigos/caderneta-digital-crianca-registros-ausentes/).
+
 ## O que significa acompanhar depois da alta
 
 O seguimento pós-alta é a continuidade do cuidado em consultas e serviços de saúde. A equipe acompanha aspectos como crescimento, alimentação, vacinação, visão, audição, linguagem e desenvolvimento, conforme a situação da criança.

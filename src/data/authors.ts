@@ -18,7 +18,7 @@ export const authorProfiles: Record<string, AuthorProfile> = {
     bio: 'Atua desde 2019 com saúde mental, neurodesenvolvimento, TDAH e tecnologia aplicada à rotina clínica. Escreve sobre gestão, ética, carreira e inovação para profissionais da saúde.',
     image: '/images/foto-rosto-juliano-lima.webp',
     url: 'https://blog.terapeutaai.com.br/autores/juliano-lima/',
-    sameAs: ['https://www.linkedin.com/in/julianolimamt/', 'https://www.instagram.com/julianolima.mt/', 'https://terapeutaai.com.br'],
+    sameAs: ['https://www.linkedin.com/in/julianolimamt/', 'https://www.instagram.com/julianolima.mt/'],
     links: [
       { label: 'Instagram', url: 'https://www.instagram.com/julianolima.mt/' },
       { label: 'LinkedIn', url: 'https://www.linkedin.com/in/julianolimamt/' },

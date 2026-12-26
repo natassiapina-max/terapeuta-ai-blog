@@ -54,6 +54,8 @@ Ao avisar sobre o recesso, informe de maneira objetiva:
 
 Se houver alguma situação individual que exija outro combinado, converse diretamente com a família. Uma mensagem geral pode informar o calendário, mas não substitui as orientações específicas construídas entre profissional e cuidadores.
 
+Leia também: [como preparar crianças autistas para mudanças de rotina nas férias](/artigos/ferias-escolares-autismo-mudanca-rotina/).
+
 ## Combine reposições sem criar uma nova obrigação
 
 Algumas clínicas oferecem reposições antes do recesso. Essa possibilidade deve ser apresentada com clareza: quais horários existem, como a família pode manifestar interesse e até quando confirmar.
