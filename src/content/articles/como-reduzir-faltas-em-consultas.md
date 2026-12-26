@@ -59,6 +59,8 @@ Como convenção de gestão, use **taxa de faltas = faltas sem aviso ÷ (atendim
 
 Exemplo fictício: se houve 90 atendimentos realizados e 10 faltas sem aviso, a taxa foi 10%. A fórmula não é um padrão universal: documente sua definição e mantenha o mesmo critério nas comparações.
 
+Use o [simulador de faltas do Observatório TerapeutaAI](/observatorio/) para calcular também a recuperação de horários e o aproveitamento dos agendamentos elegíveis.
+
 Observe também o número absoluto de faltas. Em agendas pequenas, uma única ocorrência pode alterar bastante o percentual.
 
 ## 2. Confirme os dados e o canal de contato
